@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="color-scheme" content="light"><meta name="robots" content="noindex, nofollow"><title>凛式・AI海外商談アシスタント</title>
+<style>
+:root{--rose:#963b60;--dark:#25242a;--muted:#68636b;--line:#e6dce1;--paper:#fff;--bg:#f8f5f6;--warn:#9b5415}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--dark);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Meiryo UI","Hiragino Sans",sans-serif}header{background:#fff;border-bottom:1px solid var(--line);padding:18px max(18px,env(safe-area-inset-left));}header .eyebrow{font-size:12px;color:var(--rose);font-weight:700;letter-spacing:.1em}h1{font-size:22px;line-height:1.3;margin:6px 0}h2{font-size:17px;margin:0 0 10px}p{margin:7px 0}main{max-width:760px;margin:auto;padding:12px 14px 40px}section{background:var(--paper);border:1px solid var(--line);border-radius:15px;padding:15px;margin-bottom:12px}small,.muted{font-size:13px;color:var(--muted)}.warn{color:var(--warn);font-size:13px}.pill{font-size:12px;border:1px solid var(--line);border-radius:100px;padding:3px 10px;color:var(--rose);display:inline-block}.row{display:flex;align-items:center;gap:9px;flex-wrap:wrap}.spread{justify-content:space-between}.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}button,input,select,textarea{font:inherit}button{min-height:46px;padding:9px 12px;border-radius:10px;border:1px solid #cfc2c8;background:#fff;color:var(--dark);font-weight:600;cursor:pointer}button.primary{background:var(--rose);color:white;border-color:var(--rose)}button:disabled{opacity:.45;cursor:default}input:not([type=checkbox]),select,textarea{width:100%;border:1px solid #d9ced3;border-radius:8px;padding:9px;background:white;color:var(--dark);font-size:16px}textarea{min-height:76px;resize:vertical}label{display:block;font-size:13px;font-weight:600;margin:7px 0 4px}label.check{display:flex;align-items:flex-start;gap:9px;font-size:13px;font-weight:400}input[type=checkbox]{width:19px;height:19px;flex:none;accent-color:var(--rose);margin-top:2px}.timer{font-size:30px;font-variant-numeric:tabular-nums;font-weight:650;letter-spacing:.02em}.status{font-size:13px;margin-top:8px;overflow-wrap:anywhere}.live{min-height:38px;padding:10px;border:1px dashed var(--line);border-radius:9px;color:var(--muted);font-size:14px;overflow-wrap:anywhere}.entry{border-top:1px solid var(--line);padding:12px 0}.entry:first-child{border-top:0}.entry .ja{font-size:20px;font-weight:650;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere}.entry .en{font-size:14px;color:var(--muted);white-space:pre-wrap;overflow-wrap:anywhere}.entry .meta{font-size:12px;color:var(--rose);margin-bottom:4px}.entry textarea{margin-top:6px}.entry button{font-size:13px;min-height:36px;padding:6px 10px}.entry .ja.pending{font-size:14px;color:var(--muted);font-weight:400}#entries{max-height:52vh;overflow:auto;overscroll-behavior:contain}details summary{font-weight:600;cursor:pointer}audio{width:100%;margin-top:10px}#notice{padding:10px;border-left:3px solid var(--rose);background:#faf3f6;border-radius:4px;margin-bottom:12px;font-size:13px;white-space:pre-wrap}footer{text-align:center;font-size:12px;color:var(--muted)}.danger{color:#a12c39}.hidden{display:none!important}@media(max-width:360px){.grid{grid-template-columns:1fr}h1{font-size:19px}}
+</style></head><body>
+<header><div class="eyebrow">RIN / GLOBAL MEETING</div><h1>凛式・AI海外商談アシスタント</h1><div class="row spread"><span class="muted">インド出張向け・Ver.0.4</span><span class="pill" id="mode">実験版</span></div></header>
+<main><section id="previewBanner"><b>Ver.0.4 検証版</b><p class="muted">架空の商談で試してください。本番履歴とは別に保存します。翻訳先が未接続なら、固定の模擬訳で画面の操作を試せます。</p><a href="/">Ver.0.3に戻る</a></section><div id="notice" role="status" aria-live="polite">初期化中…</div>
+<section><h2>商談情報</h2><label for="title">商談名</label><input id="title" placeholder="例：JV候補先 A社" maxlength="120"><label for="lang">英語の認識言語</label><select id="lang"><option value="en-IN">インド英語（en-IN）</option><option value="en-GB">英国英語（en-GB）</option><option value="en-US">米国英語（en-US）</option></select><div class="grid" style="margin-top:10px"><button id="new">新しい商談</button><button id="demo">模擬商談を表示</button></div><label for="sessions">端末内の保存記録</label><select id="sessions"><option value="">記録を選択</option></select><div class="grid" style="margin-top:8px"><button id="restore">記録を開く</button><button id="remove" class="danger">選択記録を削除</button></div><p id="storage" class="muted">保存状況：確認中</p></section>
+<section><h2>1. 録音・英語認識</h2><div class="row spread"><span id="clock" class="timer">00:00:00</span><span id="recState" class="pill">停止中</span></div><label class="check"><input type="checkbox" id="consent">相手の録音同意と会社の情報管理ルールを確認した（試験音声の場合は権利・利用条件を確認した）</label><div class="grid"><button class="primary" id="start">録音開始</button><button id="stop" disabled>録音終了</button></div><p class="status" id="audioState">録音は端末内保存。認識機能とは独立。</p><label class="check"><input type="checkbox" id="speechConsent">音声認識サービスに音声が送信される可能性を理解し、利用を許可する</label><div class="grid"><button id="speechStart" disabled>英語認識開始</button><button id="speechStop" disabled>認識停止</button></div><p id="speechState" class="status">認識停止中</p><p id="speechHint" class="muted"></p><p class="warn">画面を開いたまま使用してください。画面ロック・通話・通信断で中断する可能性があります。</p></section>
+<section><h2>2. 商談後に自動翻訳</h2><p id="providerState" class="muted"></p><p>録音・認識を止めた後、未翻訳の英語を短いまとまりで順に処理します。数量・金額・納期・否定・条件は原文と照合してください。</p><div id="translationPermission" hidden><label for="accessToken">翻訳サービスのアクセスコード</label><input id="accessToken" type="password" maxlength="240" autocomplete="off" spellcheck="false"><label class="check"><input type="checkbox" id="translateConsent">表示された翻訳先への英語原文の送信が許可されている（録音ファイルは送信しません）</label></div><div class="grid"><button id="translateBatch" class="primary">未翻訳を一括翻訳</button><button id="translateCancel" disabled>中止</button></div><p id="translateState" class="status" role="status"></p><button id="copyAll" style="width:100%">英語原文をまとめてコピー</button><div id="copyFallback" hidden><label for="copyText">コピーできない場合：以下を長押しして選択</label><textarea id="copyText" readonly></textarea><button id="closeCopy">閉じる</button></div></section>
+<section><div class="row spread"><h2>3. 英語原文・対訳</h2><span id="count" class="pill">0件</span></div><div id="interim" class="live" aria-live="polite">認識途中の英語をここに表示</div><div id="entries" aria-label="確定した発言"></div><p id="entryWindow" class="muted"></p><button id="older" hidden>以前の発言を表示</button><details style="margin-top:10px"><summary>英語原文を手入力</summary><label for="manual">英語原文</label><textarea id="manual" maxlength="1000" placeholder="We can start production in six months."></textarea><button id="addManual" style="width:100%">原文を保存</button></details></section>
+<section><h2>4. 議事録の下書き</h2><p class="muted">要確認の発言を原文付きで抽出します。合意・決定・担当は自動で断定しません。</p><button id="minutesDraft">確認候補を抽出</button><details id="minutesDetails"><summary>議事録を編集</summary><div id="minutesForm"></div><button id="minutesSave">議事録を保存</button><button id="minutesExport">議事録テキストを書き出す</button></details></section>
+<section><h2>5. 保存・出力</h2><div class="grid"><button id="csv">対訳CSVを保存</button><button id="txt">対訳テキストを保存</button><button id="play">録音を確認</button><button id="audioSave">音声ファイルを保存</button></div><audio id="player" controls class="hidden"></audio><p class="muted">録音中は約5秒ごとに音声データを端末のブラウザ領域に保存する設計です。終了後、必ず再生確認し、必要に応じて会社指定の保管先へ保存してください。ブラウザデータ消去や容量不足で失われる可能性があります。</p></section>
+<section><details><summary>動作条件・機密管理・試験項目</summary><p id="caps" class="muted"></p><p>・音声認識は端末のブラウザ実装に依存します。en-IN指定が実際に反映されるか、認識精度は未検証です。</p><p>・iPhone実機での録音・再生、音声認識、長時間使用、画面ロック、通信断は、機種ごとに使用前の確認が必要です。</p><p>・この版では翻訳ライブラリやモデルのダウンロード・実行はありません。コピーした文章を別のアプリ等に貼り付けると、そのサービスの処理・通信条件が適用されます。</p><p>・許可した場合だけ、文字起こしした英語を表示された翻訳先に送信します。録音ファイルは送信しません。音声認識はブラウザ側が別途音声を送信する可能性があります。端末内データにアプリ独自の暗号化はありません。</p><p>・翻訳先未接続時の模擬商談は固定サンプルです。翻訳精度の試験結果ではありません。</p><p>・話者識別、専門用語辞書、商談報告書自動生成、バックグラウンド保証、企業用アクセス制御は未実装です。</p></details></section><footer>凛式 Ver.0.4 ／ 検証専用・既存HiPro版とは独立</footer></main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+const PREVIEW=location.pathname.endsWith('/v04.html');
+$('previewBanner').hidden=!PREVIEW;
+const TRANSLATION_URL=/* translator-url */ '';
+let translationJob=null;
+const FIXTURES=new Map([
+ ['We can start mass production in six months if we reach an agreement on the investment.','投資について合意できれば、6か月後に量産を開始できます。'],
+ ['We can supply 50,000 units per month, not 15,000.','月に供給できるのは15,000個ではなく50,000個です。'],
+ ['We cannot start production before April.','4月より前に生産を開始することはできません。'],
+ ['The six-month lead time is an estimate, not a commitment.','6か月のリードタイムは見積もりであり、確約ではありません。'],
+ ['Tooling costs are not included in the quoted price.','提示価格には金型費用が含まれていません。']
+]);
+const MINUTES_FIELDS=[['counterpart','先方の説明・確認できた事実'],['decision','合意・決定（明示されたもののみ）'],['pending','未決事項・次回の確認事項'],['actions','次の対応・担当・期限']];
+const CUES=/\b(?:not|cannot|if|unless|estimate|commitment|quote|cost|costs|price|tooling|deadline|lead time|april|months?|weeks?|agree|confirm|by)\b|[0-9]/i;
+const uid=()=>globalThis.crypto?.randomUUID?.()||Date.now().toString(36)+'-'+Math.random().toString(36).slice(2);
+const now=()=>new Date().toISOString(); const time=t=>new Date(t).toLocaleTimeString('ja-JP',{hour12:false});
+let db=null, session=null, rec=null, stream=null, sr=null, listening=false, wantSpeech=false, recStarting=false, stopping=false, saving=Promise.resolve(), chunkSeq=0, startedAt=0, clockTimer=null, visibleRows=30, playerURL=null, storageFailed=false, restarting=null,emptyRestarts=0;
+const say=s=>{$('notice').textContent=s};
+const text=(id,s)=>{$(id).textContent=s};
+function openDB(){return new Promise((resolve,reject)=>{const r=indexedDB.open(PREVIEW?'rin-global-meeting-v04-preview':'rin-global-meeting-v01',1);r.onupgradeneeded=()=>{const d=r.result;d.createObjectStore('sessions',{keyPath:'id'});const c=d.createObjectStore('chunks',{keyPath:['sid','seq']});c.createIndex('sid','sid');};r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error);});}
+function tx(store,mode,fn){return new Promise((resolve,reject)=>{if(!db)return reject(Error('端末保存が利用できません'));const t=db.transaction(store,mode),s=t.objectStore(store);let r;try{r=fn(s)}catch(e){reject(e);return}t.oncomplete=()=>resolve(r?.result);t.onerror=()=>reject(t.error||r?.error);t.onabort=()=>reject(t.error||Error('保存中断'));});}
+function writeSession(){if(!session)return Promise.resolve();const snapshot=JSON.parse(JSON.stringify(session));return tx('sessions','readwrite',s=>s.put(snapshot)).catch(e=>{storageFailed=true;text('storage','保存失敗：'+e.message);say('端末保存に失敗しました。すぐに対訳をファイル保存してください。');});}
+async function listSessions(){if(!db)return;try{const all=await tx('sessions','readonly',s=>s.getAll());const selected=$('sessions').value;$('sessions').replaceChildren(new Option('記録を選択',''));all.sort((a,b)=>b.created.localeCompare(a.created)).forEach(s=>$('sessions').add(new Option((s.demo?'【模擬】':'')+(s.title||'名称未設定')+' / '+new Date(s.created).toLocaleString('ja-JP'),s.id)));if(all.some(s=>s.id===selected))$('sessions').value=selected;else if(session)$('sessions').value=session.id;}catch(e){text('storage','記録一覧の取得失敗：'+e.message);}}
+function newSession(demo=false){return {id:uid(),created:now(),title:demo?'模擬：JV候補先との商談':$('title').value.trim(),lang:$('lang').value,demo,rows:[],audioMime:'',audioCount:0,duration:0,recording:false};}
+function recordingActive(){return !!(rec||recStarting||stopping)}
+function speechActive(){return !!(sr||wantSpeech||listening)}
+function active(){return recordingActive()||speechActive()}
+function speechBlock(){if(session?.demo)return "模擬商談では認識できません。新しい商談を選択してください。";if(!isSecureContext)return "HTTPS接続が必要です。";if(!SR)return "このブラウザに音声認識APIがありません。Safariで直接開いてください。";if(!db)return "端末内保存を利用できません。";if(!$ ('consent').checked)return "録音・認識の同意を確認してください。";if(!$ ('speechConsent').checked)return "音声認識サービスへの送信同意を確認してください。";if(recStarting||stopping)return "録音の開始・終了処理が完了するまでお待ちください。";if(speechActive())return "英語認識の開始・停止処理中、または認識中です。";return "録音なしでも英語認識を開始できます。録音と同時に使う場合は録音を先に開始してください。";}
+const reviewLabel=r=>!r.ja?'未翻訳':r.reviewState==='sample'?'模擬訳（固定）':r.reviewState==='needscheck'?'参考訳・数値要照合':r.reviewState==='machine'?'自動訳（未確認）':r.reviewState==='checked'?'原文照合済み（利用者）':r.reviewState==='draft'?'参考訳（未確認）':'旧版訳（要再確認）';
+function refresh(){const a=active()||!!translationJob,d=!!session?.demo,hasAudio=!!session?.audioCount,n=session?.rows.length||0;$('start').disabled=a||d||!db||!$('consent').checked||!navigator.mediaDevices?.getUserMedia||!window.MediaRecorder||!isSecureContext||hasAudio;$('stop').disabled=!rec||stopping;$('speechStart').disabled=!!translationJob||!!speechBlockError();$('speechStop').disabled=!speechActive();text('speechHint',speechBlock());$('new').disabled=a;$('demo').disabled=a;$('restore').disabled=a||!db;$('remove').disabled=a||!db;$('lang').disabled=a||d;$('title').disabled=d;$('addManual').disabled=d;$('csv').disabled=a||!n;$('txt').disabled=a||!n;$('copyAll').disabled=a||!n;$('older').disabled=a;$('play').disabled=a||!hasAudio;$('audioSave').disabled=a||!hasAudio;text('mode',d?'模擬データ':'検証版');text('count',n+'件');refreshTranslation();refreshMinutes();}
+const speechBlockError=()=>!!session?.demo||!isSecureContext||!SR||!db||!$('consent').checked||!$('speechConsent').checked||recStarting||stopping||speechActive();
+function closeCopy(){$('copyText').value='';$('copyFallback').hidden=true;}
+$('closeCopy').onclick=closeCopy;
+async function copyOriginal(s){if(active())return;closeCopy();try{await navigator.clipboard.writeText(s);say('英語原文をコピーしました。会社が許可した翻訳手段にだけ貼り付けてください。');}catch(e){$('copyText').value=s;$('copyFallback').hidden=false;$('copyText').focus();$('copyText').select();say('自動コピーできませんでした。日本語訳の欄にある原文を手動でコピーしてください。');}}
+$('copyAll').onclick=()=>{if(session?.rows.length)copyOriginal(session.rows.map(r=>r.en).join('\n\n'));};
+$('older').onclick=()=>{if(!active()){visibleRows+=30;render();}};
+function render(){
+ const root=$('entries');root.replaceChildren();const rows=session?.rows||[],limit=active()?30:visibleRows;
+ for(const r of rows.slice(-limit).reverse()){
+ const e=document.createElement('article');e.className='entry';
+ const meta=document.createElement('div');meta.className='meta';meta.textContent=time(r.at)+'　'+(r.source==='demo'?'模擬':r.source==='manual'?'手入力':'音声認識')+'・'+reviewLabel(r);
+ const en=document.createElement('div');en.className='en';en.textContent=r.en;
+ const ja=document.createElement('div');ja.className='ja'+(!r.ja?' pending':'');ja.textContent=r.ja||'未翻訳';e.append(meta,en,ja);
+ if(!session.demo){
+ const copy=document.createElement('button');copy.textContent='この原文をコピー';copy.disabled=active()||!!translationJob;copy.onclick=()=>copyOriginal(r.en);
+ const b=document.createElement('button');b.textContent='訳文を入力・確認';b.disabled=active()||!!translationJob;b.onclick=()=>{if(active()||translationJob||e.querySelector('textarea'))return;
+ const input=document.createElement('textarea');input.value=r.ja||'';input.maxLength=4000;input.setAttribute('aria-label','日本語訳');
+ const label=document.createElement('label');label.className='check';const check=document.createElement('input');check.type='checkbox';check.checked=r.reviewState==='checked';input.oninput=()=>{check.checked=false;};label.append(check,'数量・金額・納期・否定・条件を含め、原文と照合した');
+ const save=document.createElement('button');save.textContent='訳文を保存';save.onclick=()=>{if(active()||translationJob)return;r.ja=input.value.trim();r.edited=!!r.ja;r.status=r.ja?'edited':'pending';r.reviewState=r.ja?(check.checked?'checked':'draft'):'';writeSession();render();};e.append(input,label,save);input.focus();};e.append(copy,b);}
+ root.append(e);}
+ text('entryWindow',rows.length>limit?'最新 '+limit+' 件を表示。全件は録音停止後に出力できます。':'');$('older').hidden=rows.length<=limit||active();refresh();
+}
+
+function refreshTranslation(){
+ const demo=!!session?.demo, connected=!!TRANSLATION_URL, fallback=demo&&!connected;
+ $('translationPermission').hidden=!connected;
+ text('providerState',connected?'翻訳先：'+new URL(TRANSLATION_URL).hostname : fallback?'固定の模擬訳（外部送信なし。翻訳品質の検証ではありません）':'実翻訳サービス未接続。架空の商談で操作を試せます。');
+ $('translateBatch').disabled=active()||!!translationJob||!session?.rows.some(r=>!r.ja&&r.en)||(!fallback&&(!connected||!$('translateConsent').checked||!$('accessToken').value.trim()));
+ $('translateCancel').disabled=!translationJob;
+}
+$('translateConsent').onchange=()=>{if(!$('translateConsent').checked)cancelTranslation();refreshTranslation();};
+$('accessToken').oninput=refreshTranslation;
+function cancelTranslation(){if(translationJob){translationJob.cancelled=true;translationJob.controller?.abort();}}
+$('translateCancel').onclick=cancelTranslation;
+function splitEnglish(s){
+ const chunks=[];let buffer='';
+ for(const word of s.trim().split(/\s+/)){
+   if(!word)continue;
+   if(word.length>700)throw Error('長すぎる単語のある行を分割してください。');
+   if(buffer&&buffer.length+1+word.length>700){chunks.push(buffer);buffer='';}
+   buffer+=(buffer?' ':'')+word;
+ }
+ if(buffer)chunks.push(buffer);return chunks;
+}
+function explicitNumbers(s){const digits=s.normalize('NFKC').replace(/(?<=\d)[,\s](?=\d{3}(?:\D|$))/g,'');return digits.match(/\d+(?:\.\d+)?/g)||[];}
+function reviewRisk(en,ja){const result=explicitNumbers(ja);return explicitNumbers(en).some(n=>!result.includes(n));}
+async function translateRequest(items,job,token){
+ if(job.cancelled)throw Error('cancelled');
+ if(!TRANSLATION_URL)return items.map(x=>({id:x.id,ja:FIXTURES.get(x.text)||''}));
+ const controller=new AbortController();job.controller=controller;
+ const timer=setTimeout(()=>controller.abort(),85000);
+ try {
+  const res=await fetch(TRANSLATION_URL,{method:'POST',mode:'cors',credentials:'omit',redirect:'error',cache:'no-store',headers:{'Content-Type':'application/json',Authorization:'Bearer '+token},body:JSON.stringify({items}),signal:controller.signal});
+  if(!res.ok)throw Error(res.status===401||res.status===403?'アクセスコードまたは利用権限を確認してください。':res.status===429?'利用上限です。時間を置いて再開してください。':'翻訳先が利用できません（'+res.status+'）。');
+  const out=(await res.json()).items;const expected=new Set(items.map(i=>i.id));
+  if(!Array.isArray(out)||out.length!==items.length||out.some(x=>!x||!expected.delete(x.id)||typeof x.ja!=='string'||x.ja.length>4200||!/[ぁ-んァ-ヶ一-龥]/.test(x.ja)))throw Error('翻訳結果を検証できません。');
+  return out;
+ }finally{clearTimeout(timer);job.controller=null;}
+}
+$('translateBatch').onclick=async()=>{
+ if($('translateBatch').disabled)return;
+ const s=session, fallback=s.demo&&!TRANSLATION_URL, token=$('accessToken').value.trim();
+ const pending=s.rows.filter(r=>r.en&&!r.ja),job={cancelled:false,controller:null};
+ translationJob=job;closeCopy();render();let done=0;
+ try{
+  for(const r of pending){
+   if(job.cancelled||session!==s)break;
+   text('translateState','翻訳中：'+done+' / '+pending.length+' 件');
+   const parts=splitEnglish(r.en).map((text,i)=>({id:r.id+'_'+i,text}));
+   const out=[];
+   if(fallback){const sample=FIXTURES.get(r.en);if(!sample)throw Error('模擬文が見つかりません。');out.push(sample);}
+   else for(let offset=0;offset<parts.length;offset+=3){
+    const packet=parts.slice(offset,offset+3), translated=await translateRequest(packet,job,token);
+    if(job.cancelled)break;
+    const byId=new Map(translated.map(x=>[x.id,x.ja]));out.push(...packet.map(x=>byId.get(x.id).trim()));
+   }
+   if(job.cancelled||session!==s)break;
+   const ja=out.join(' ').trim();if(!ja)throw Error('日本語訳が空です。');
+   r.ja=ja;r.reviewState=fallback?'sample':reviewRisk(r.en,ja)?'needscheck':'machine';r.status='translated';done++;await writeSession();render();
+   if(storageFailed&&db)throw Error('端末保存に失敗しました。対訳をすぐに書き出してください。');
+  }
+  text('translateState',job.cancelled?'中止しました。完了分 '+done+' 件は残ります。':done+' 件の'+(fallback?'模擬訳を表示しました。':'参考訳を保存しました。原文と照合してください。'));
+ }catch(e){text('translateState',(job.cancelled?'中止しました。':e.name==='AbortError'?'応答に時間がかかっています。後で再開してください。':e.message)+' 完了分 '+done+' 件は画面に残ります。');
+ }finally{if(translationJob===job){translationJob=null;$('accessToken').value='';}render();}
+};
+for(const [k,label] of MINUTES_FIELDS){
+ const l=document.createElement('label'),v=document.createElement('textarea');l.htmlFor='minutes_'+k;l.textContent=label;v.id=l.htmlFor;v.maxLength=2400;
+ $('minutesForm').append(l,v);
+ v.oninput=()=>{if(!session)return;session.minutes??={};session.minutes[k]=v.value;};
+ v.onchange=()=>writeSession();
+}
+function loadMinutes(s){for(const [k] of MINUTES_FIELDS)$('minutes_'+k).value=s.minutes?.[k]||'';$('minutesDetails').open=false;}
+function refreshMinutes(){
+ const blocked=active()||!!translationJob,hasRows=!!session?.rows.length;
+ $('minutesDraft').disabled=blocked||!hasRows;
+ $('minutesSave').disabled=blocked||!session;
+ $('minutesExport').disabled=blocked||!session;
+}
+$('minutesDraft').onclick=()=>{
+ if($('minutesDraft').disabled)return;
+ session.minutes??={};
+ const selected=session.rows.filter(r=>CUES.test(r.en)).slice(0,12);
+ const quotes=selected.map(r=>'['+time(r.at)+'] '+r.en+(r.ja?'\n　訳（'+reviewLabel(r)+'）：'+r.ja:'')).join('\n\n');
+ const draft=quotes?'【原文・要確認候補（最大12件）】\n'+quotes:'【原文・要確認候補】該当なし。元の発言を確認してください。';
+ if(!session.minutes.pending){session.minutes.pending=draft.slice(0,2400);$('minutes_pending').value=session.minutes.pending;writeSession();}
+ else say('編集中の「未決事項」は上書きしません。更新する場合は欄を空にしてから再度抽出してください。');
+ $('minutesDetails').open=true;
+};
+$('minutesSave').onclick=async()=>{if($('minutesSave').disabled)return;await writeSession();await listSessions();if(db&&!storageFailed){$('sessions').value=session.id;say('議事録を端末内に保存しました。');}};
+$('minutesExport').onclick=()=>{if($('minutesExport').disabled)return;const s=session;
+const body=(s.demo?'【架空の試験データ】\n':'')+'商談議事録（確認用下書き）\n'+(s.title||'名称未設定')+'\n'+s.created+'\n\n'+MINUTES_FIELDS.map(([k,label])=>label+'\n'+(s.minutes?.[k]||'（未入力）')).join('\n\n');
+download(new Blob([body],{type:'text/plain;charset=utf-8'}),safeName()+'_議事録.txt');};
+
+function setClock(ms){const s=Math.floor(ms/1000);text('clock',[Math.floor(s/3600),Math.floor(s/60)%60,s%60].map(x=>String(x).padStart(2,'0')).join(':'));}
+function switchSession(s){closeCopy();$('translateConsent').checked=false;loadMinutes(s);text('translateState','');visibleRows=30;session=s;for(const r of s.rows){if(['queued','translating'].includes(r.status))r.status='pending';}if(s.recording){s.recording=false;s.interrupted=true;} $('title').value=s.title;$('lang').value=s.lang;$('consent').checked=false;$('speechConsent').checked=false;$('player').classList.add('hidden');if(playerURL){URL.revokeObjectURL(playerURL);playerURL=null;}$('player').removeAttribute('src');setClock(s.duration||0);text('interim','認識途中の英語をここに表示');text('speechState','認識停止中');text('audioState',s.demo?'模擬データ：音声なし':s.audioCount?`保存済み音声断片：${s.audioCount}個${s.interrupted?'（中断記録：再生要確認）':''}`:'録音は端末内保存。認識機能とは独立。');render();}
+function addRow(en,source='speech'){if(!session)session=newSession();const r={id:uid(),at:now(),en:en.trim(),ja:'',status:'pending',source};if(!r.en)return;session.rows.push(r);writeSession();render();}
+$('addManual').onclick=()=>{const v=$('manual').value.trim();if(!v||session?.demo)return;if(v.length>1000){say('一度の入力は1000文字以内に分割してください。');return;}addRow(v,'manual');$('manual').value='';};
+$('start').onclick=async()=>{if(active()||translationJob||!$('consent').checked||session?.demo||session?.audioCount||!db)return;recStarting=true;refresh();try{if(!session)session=newSession();session.title=$('title').value.trim();session.lang=$('lang').value;session.recording=true;session.interrupted=false;storageFailed=false;await writeSession();if(storageFailed)throw Error('録音前の保存に失敗');stream=await navigator.mediaDevices.getUserMedia({audio:true});if(!$('consent').checked)throw Error('同意が取り消されました');const options={};for(const m of ['audio/mp4','audio/webm;codecs=opus','audio/webm'])if(MediaRecorder.isTypeSupported?.(m)){options.mimeType=m;break;}rec=new MediaRecorder(stream,options);session.audioMime=rec.mimeType||options.mimeType||'';chunkSeq=0;saving=Promise.resolve();const sid=session.id;rec.ondataavailable=e=>{if(!e.data?.size)return;const seq=chunkSeq++;const blob=e.data;const mime=blob.type; saving=saving.then(async()=>{await tx('chunks','readwrite',s=>s.put({sid,seq,blob}));if(session?.id===sid){session.audioCount=seq+1;if(mime&&!session.audioMime)session.audioMime=mime;session.duration=Date.now()-startedAt;await writeSession();text('audioState','保存済み音声断片：'+session.audioCount+'個');}}).catch(err=>{storageFailed=true;text('audioState','音声保存失敗：'+err.message);say('音声の端末保存に失敗しました。録音を終了し、保存済み部分を確認してください。');});};rec.onerror=e=>{say('録音エラー：'+(e.error?.message||'不明'));if(session)session.interrupted=true;finishRecording();};rec.onstop=async()=>{stopSpeech();await saving;clearInterval(clockTimer);if(session?.id===sid){session.duration=Date.now()-startedAt;session.recording=false;await writeSession();setClock(session.duration);}stream?.getTracks().forEach(t=>t.stop());stream=null;rec=null;stopping=false;recStarting=false;text('recState','停止中');text('audioState',storageFailed?'保存失敗あり：再生確認必須':`保存済み音声断片：${session.audioCount}個`);await listSessions();if(session?.id===sid)$('sessions').value=sid;render();say(storageFailed?'録音終了。保存失敗がありました。':'録音終了。音声を再生して確認してください。');};rec.start(5000);startedAt=Date.now();recStarting=false;clockTimer=setInterval(()=>setClock(Date.now()-startedAt),500);closeCopy();render();text('recState','● 録音中');text('audioState','録音中：最初の保存を待っています');say('録音を開始しました。英語認識は別のボタンで開始できます。');stream.getAudioTracks().forEach(t=>{t.addEventListener('ended',()=>{if(rec&&!stopping){session.interrupted=true;say('マイク入力が終了しました。');finishRecording();}});});refresh();}catch(e){stream?.getTracks().forEach(t=>t.stop());stream=null;rec=null;recStarting=false;stopping=false;if(session){session.recording=false;await writeSession();}say('録音を開始できません：'+e.message);refresh();}};
+function finishRecording(){stopSpeech();if(rec&&!stopping){stopping=true;refresh();try{if(rec.state!=='inactive')rec.stop();}catch(e){say('録音終了エラー：'+e.message);}}}
+$('stop').onclick=finishRecording;
+function beginSpeech(){if(!SR||stopping||!$('consent').checked||!$('speechConsent').checked||!wantSpeech||session?.demo)return;try{const r=new SR();sr=r;r.lang=$('lang').value;r.continuous=true;r.interimResults=true;r.maxAlternatives=1;r.onstart=()=>{if(sr!==r)return;listening=true;text('speechState','● 英語認識中（'+r.lang+'）');refresh();};r.onresult=e=>{if(sr!==r)return;let tmp='';for(let i=e.resultIndex;i<e.results.length;i++){const item=e.results[i];if(item.isFinal){emptyRestarts=0;addRow(item[0].transcript);}else tmp+=item[0].transcript+' ';}text('interim',tmp||'次の発言を待っています');};r.onerror=e=>{if(sr!==r)return;wantSpeech=false;text('speechState','認識エラー：'+e.error+'。マイク・Siri/音声入力設定・通信を確認してください。録音中なら別に継続します。');refresh();};r.onend=()=>{if(sr!==r)return;sr=null;listening=false;if(wantSpeech&&!stopping&&emptyRestarts<3){emptyRestarts++;text('speechState','認識再接続中…');restarting=setTimeout(beginSpeech,500);}else if(wantSpeech){wantSpeech=false;text('speechState','認識が中断しました。英語認識開始を押して再開してください。');}else{if(!$('speechState').textContent.startsWith('認識エラー'))text('speechState','認識停止中');}render();};r.start();}catch(e){wantSpeech=false;listening=false;sr=null;text('speechState','認識を開始できません：'+e.message);refresh();}}
+$('speechStart').onclick=()=>{if($('speechStart').disabled)return;emptyRestarts=0;wantSpeech=true;closeCopy();render();text('speechState','マイク・音声認識の開始待ち…');beginSpeech();refresh();};
+function stopSpeech(){wantSpeech=false;clearTimeout(restarting);if(sr){try{sr.stop();}catch(e){sr=null;listening=false;text('speechState','認識停止中');}}else{listening=false;text('speechState','認識停止中');}refresh();}
+$('speechStop').onclick=stopSpeech;
+$('speechConsent').onchange=()=>{if(!$('speechConsent').checked)stopSpeech();refresh();};$('consent').onchange=()=>{if(!$('consent').checked){stopSpeech();if(rec)finishRecording();}refresh();};
+$('title').onchange=()=>{if(session&&!session.demo){session.title=$('title').value.trim();writeSession().then(listSessions);}};$('lang').onchange=()=>{if(session&&!session.demo){session.lang=$('lang').value;writeSession();}};
+$('new').onclick=async()=>{if(active())return;await writeSession();$('title').value='';switchSession(newSession());say('新しい商談を準備しました。');};
+$('demo').onclick=async()=>{if(active()||translationJob)return;await writeSession();const d=newSession(true);d.rows=[...FIXTURES.keys()].map((en,i)=>({id:uid(),at:new Date(Date.now()+i*1000).toISOString(),en,ja:'',status:'pending',source:'demo'}));switchSession(d);await writeSession();await listSessions();$('sessions').value=d.id;say('架空の商談です。「未翻訳を一括翻訳」で対訳表示を確認できます。');};
+$('restore').onclick=async()=>{if(active()||!$('sessions').value)return;try{const s=await tx('sessions','readonly',st=>st.get($('sessions').value));if(s){switchSession(s);say('端末内の記録を開きました。');}}catch(e){say('復元失敗：'+e.message);}};
+$('remove').onclick=async()=>{if(active())return;const sid=$('sessions').value;if(!sid||!confirm('選択した記録と音声を端末から削除しますか？ 保存した外部ファイルは削除されません。'))return;try{const chunks=await tx('chunks','readonly',s=>s.index('sid').getAllKeys(sid));await tx('chunks','readwrite',s=>{for(const key of chunks)s.delete(key);});await tx('sessions','readwrite',s=>s.delete(sid));if(session?.id===sid){$('title').value='';switchSession(newSession());}await listSessions();say('選択した端末内記録を削除しました。');}catch(e){say('削除失敗：'+e.message);}};
+function safeName(){return 'RIN_'+(session?.demo?'DEMO_':'')+(session?.created||now()).slice(0,10)+'_'+(session?.title||'meeting').replace(/[\\/:*?"<>|\u0000-\u001f]/g,'_').slice(0,60);}
+function download(blob,name){const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);}
+function csvCell(v){let s=String(v??'');if(/^[\s]*[=+\-@\t\r]/.test(s))s="'"+s;return '"'+s.replaceAll('"','""')+'"';}
+$('csv').onclick=()=>{if(active()||!session?.rows.length)return;const rows=[['商談名','時刻','出典','英語原文','日本語訳','翻訳状態'],...session.rows.map(r=>[session.title,r.at,r.source,r.en,r.ja,reviewLabel(r)])];download(new Blob(['\ufeff'+rows.map(r=>r.map(csvCell).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'}),safeName()+'.csv');};
+$('txt').onclick=()=>{if(active()||!session?.rows.length)return;const s=session;const head=(s.demo?'【模擬データ】\n':'')+s.title+'\n'+s.created+'\n\n';const rows=s.rows.map(r=>time(r.at)+' ['+r.source+']\nEN: '+r.en+'\nJA: '+(r.ja||'（未翻訳）')+' ['+reviewLabel(r)+']\n');download(new Blob([head+rows.join('\n')],{type:'text/plain;charset=utf-8'}),safeName()+'.txt');};
+async function audioBlob(){if(!session?.audioCount)throw Error('音声がありません');const a=await tx('chunks','readonly',s=>s.index('sid').getAll(session.id));a.sort((x,y)=>x.seq-y.seq);if(!a.length)throw Error('保存された音声がありません');return new Blob(a.map(x=>x.blob),{type:session.audioMime||a[0].blob.type||'application/octet-stream'});}
+$('play').onclick=async()=>{try{const b=await audioBlob();if(playerURL)URL.revokeObjectURL(playerURL);playerURL=URL.createObjectURL(b);$('player').src=playerURL;$('player').classList.remove('hidden');say('再生ボタンで音声を確認してください。');}catch(e){say('音声確認失敗：'+e.message);}};
+$('audioSave').onclick=async()=>{try{const b=await audioBlob();const ext=b.type.includes('mp4')?'m4a':b.type.includes('webm')?'webm':b.type.includes('ogg')?'ogg':'bin';download(b,safeName()+'.'+ext);}catch(e){say('音声出力失敗：'+e.message);}};
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&active()){if(rec?.state==='recording')try{rec.requestData();}catch(e){};if(session)writeSession();}else if(active()){say('画面が非表示になっていました。録音・認識が継続しているか確認してください。');}});
+window.addEventListener('offline',()=>{if(active())say('通信が切断されました。音声認識が停止する可能性があります。録音状態を確認してください。');});
+(async()=>{text('caps',`安全な接続：${isSecureContext?'可':'不可'} ／ マイク：${navigator.mediaDevices?.getUserMedia?'APIあり':'不可'} ／ 録音：${window.MediaRecorder?'APIあり':'不可'} ／ 音声認識：${SR?'APIあり':'不可'}（APIありは動作保証ではありません）`);try{db=await openDB();text('storage','端末内保存：利用可能（永続性は未保証）');await listSessions();}catch(e){text('storage','端末内保存：利用不可 '+e.message);}switchSession(newSession());say(!db?'端末内保存が利用できません。録音・認識はできません。手入力した内容はページを閉じる前に書き出してください。':!isSecureContext?'安全な接続が必要です。HTTPSで開いて録音を試してください。':'試験版です。最初に模擬商談を表示するか、同意を確認して録音を試してください。');refresh();})();
+</script></body></html>
